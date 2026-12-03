@@ -1,0 +1,13 @@
+test_id,role,targets,successful,max_raw_NRMSE_pct,raw_benchmark,observed_response_outside,predicted_response_outside,all_in_original_calibration_box
+M1,geometry_evaluation,9,9,19.096874362156164,False,0,0,False
+M10,geometry_evaluation,9,9,8.2016468097925088,True,0,0,False
+M11,density_challenge,9,9,1.5631125981387293,True,2,2,False
+M12,saturation_challenge,9,9,32.414806277713247,False,3,0,False
+M2,geometry_evaluation,9,0,,False,0,0,False
+M3,geometry_evaluation,9,9,4.6677504750667644,True,1,0,False
+M4,calibration,9,9,6.5200103777058303,True,1,0,False
+M5,saturation_challenge,9,9,16.430638059770892,False,1,0,False
+M6,saturation_challenge,9,9,11.078103317136742,False,0,0,False
+M7,geometry_evaluation,9,9,14.066533118003745,False,2,0,False
+M8,development,9,9,4.5904087501494208,True,0,0,False
+M9,geometry_evaluation,9,9,7.8702736393008399,True,1,0,False

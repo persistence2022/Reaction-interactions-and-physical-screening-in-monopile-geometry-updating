@@ -1,0 +1,32 @@
+{
+  "actual_software": "MATLAB 24.2.0.2712019 (R2024b)",
+  "planned_paths": 108,
+  "successful_paths": 108,
+  "path_solve_failures": 0,
+  "path_states": 540,
+  "all_parameter_domain": true,
+  "response_domain_paths": 99,
+  "method_failure_rows": 0,
+  "module_checks_passed": true,
+  "solved_fd_max_relative_error": 3.2259028652265364e-06,
+  "mesh_max_by_quantity": {
+    "displacement": 0.0009579137260942405,
+    "rotation": 0.0007303994620028355,
+    "fixed_moment": 4.681738050210236e-05,
+    "max_moment": 0.00011177977885362676
+  },
+  "warm_converged": 108,
+  "warm_max_relative_output_difference": 1.7280384069758943e-08,
+  "warm_linear_solves_range": [
+    3,
+    5
+  ],
+  "warm_linear_solves_median": 3.0,
+  "maximum_path_residual": 9.996103456328432e-10,
+  "cache_reused_paths": 0,
+  "independent_physical_observations": 0,
+  "h2_physical_validation": "Not supplied by this core branch",
+  "h3_recalibration_benefit": "Not evaluated by this core branch",
+  "path_work_time_sum_s": 52.7450518,
+  "path_work_time_scope": "Path calculations and checkpoint saving, excludes repeated CSV exports and nominal reference solves"
+}

@@ -1,0 +1,69 @@
+{
+  "mode": "formal",
+  "version": "24.2.0.2712019 (R2024b)",
+  "release": "2024b",
+  "cache_key": "f3051c8f9e93c5dc755bb0edd24eaabd9e9773d70e120d80cbfc171cabc201fe",
+  "configuration": {
+    "protocol": "monopile-core",
+    "seed": 1202,
+    "mode": "formal",
+    "soils": [
+      "Clay_D2",
+      "Sand_D2t_Dr55",
+      "Sand_D2t_Dr85"
+    ],
+    "geometry": [
+      [
+        6.5,
+        3,
+        6
+      ],
+      [
+        8,
+        4.2,
+        9
+      ],
+      [
+        9,
+        5.2,
+        12
+      ]
+    ],
+    "geometry_role": [
+      "development",
+      "numerical_check",
+      "heldout_geometry"
+    ],
+    "load_fractions": [
+      0.1,
+      0.5,
+      1
+    ],
+    "steps": [
+      -0.1,
+      0.025,
+      0.05,
+      0.1
+    ],
+    "path_nodes": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "n_elements": 40,
+    "mesh_elements": 80,
+    "load_steps": 40,
+    "href_displacement_ratio": 0.08,
+    "derivative_step_ratio": 0.0001,
+    "residual_tolerance": 1e-09,
+    "primary_predictor_output_error": 0.01,
+    "moment_section_ratio": 0.37,
+    "independent_physical_observations": 0
+  },
+  "contexts": 54,
+  "planned_vertices": 864,
+  "classification": "exploratory numerical mechanism extension",
+  "started": "2026-12-02 01:59:55"
+}

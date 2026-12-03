@@ -1,0 +1,8 @@
+test_id,source_pile_label,test_date,centrifuge_multiplier,model_diameter_m,model_embedment_m,model_wall_thickness_m,relation_to_M4
+M4,Pile-3,04-05-2022,100.0,0.06,0.18,0.002,Effective-scale calibration
+M1,Pile-1,01-07-2022,100.0,0.04,0.13,0.002,Different model diameter
+M2,Pile-2,01-07-2022,62.5,0.04,0.3,0.002,Different model diameter and unavailable updated prediction
+M3,Pile-3,29-04-2022,30.0,0.05999999999999999,0.18,0.002,Same recorded model geometry with changed acceleration
+M7,Pile-1,03-03-2022,30.0,0.05999999999999999,0.3,0.002,Same model diameter with different embedment and acceleration
+M9,Pile-1,24-08-2022,50.0,0.08,0.3,0.003,Different model diameter
+M10,Pile-1,01-07-2022,100.0,0.08,0.3,0.003,Different model diameter

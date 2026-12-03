@@ -1,0 +1,28 @@
+{
+  "analysis_status": "Exploratory evaluation. Earlier actuator residuals were inspected before the laser measurement mapping was selected. Geometry evaluation remains exploratory.",
+  "fit": [
+    "T7"
+  ],
+  "development_diagnostic": [
+    "T5"
+  ],
+  "source_quality_diagnostic": [
+    "T1"
+  ],
+  "heldout": [
+    "T4",
+    "T2",
+    "T3",
+    "T6"
+  ],
+  "T1_policy": "Retain all raw responses and discrepancy diagnostics. Do not fit T1 as an interpretable force-response calibration truth. This decision follows source consistency, not model residual magnitude.",
+  "observable": "Laser1 at4m above mudline in every test. It is the common verified sensor closest to mudline. It is selected by geometry and lower above-grade beam contribution, not by residual.",
+  "prediction": "v_laser=v0-a*theta0+H*(h*a^2/2-a^3/6)/EI+H*a/Kshear for a<=h. Kshear=kappa*G*A. For a>h bending term is H*(a*h^2/2-h^3/6)/EI and shear term is H*h/Kshear.",
+  "model": "Same exact annulus E74GPa D5m d4.5m. Assumed nu0.30 kappa0.50. Dr0.81 effective unit weight10.23183kN/m3. G0(z)=Gref*sqrt(z/5m). Only Gref is empirically fitted.",
+  "fit_design": "T7 nine original-order first upcrossings at0.1 through0.9 of recorded maximum force. Squared laser1 error normalised by squared maximum observed target laser1 displacement.",
+  "search": "Same17-point log10 Gref grid6 to10 and bounded minimisation within neighbouring grid points. TolX0.002 MaxFunEvals35. No heldout responses enter parameter estimation.",
+  "evaluation": "Nine first upcrossings per test at0.1 through0.9 of its recorded Hmax. Per-test absolute errors and RMSE/max absolute observed displacement. All7 tests and4 planned heldout groups remain. Invalid constitutive coefficients and failed solves retain NaN/status.",
+  "other_sensors": "Evaluate every verified laser height without fitting. Invalid T1laser2 stays flagged. Piston is an actuator-motion diagnostic. Sensors at the same load share the same solved state.",
+  "sensitivity": "Development T7 only at frozen Gref. Mesh40/80, nu0.30/0.35, kappa0.50/0.60. No parameter change follows these checks.",
+  "source_consistency": "T1 force-times-height and supplied strain-derived moments differ systematically. Opposing FBG columns are duplicated. No empirical force correction is applied."
+}

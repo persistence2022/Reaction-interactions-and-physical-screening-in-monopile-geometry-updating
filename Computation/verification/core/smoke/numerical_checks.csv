@@ -1,0 +1,5 @@
+path_id,soil_id,soil_case,geometry_id,role,load_fraction,diameter_step,quantity,unit,D0_m,D_actual_m,L_m,h_m,H_N,check,value,tolerance,passed
+"S1_G1_H2_D2",1,"Clay_D2",1,"development",0.5,0.10000000000000001,"displacement","m",6.5,7.1500000000000004,19.5,39,4494744.6161140976,"adjoint_solved_fd",1.7810129399455785e-08,0.0001,1
+"S1_G1_H2_D2",1,"Clay_D2",1,"development",0.5,0.10000000000000001,"rotation","rad",6.5,7.1500000000000004,19.5,39,4494744.6161140976,"adjoint_solved_fd",1.7433794159955898e-08,0.0001,1
+"S1_G1_H2_D2",1,"Clay_D2",1,"development",0.5,0.10000000000000001,"fixed_moment","N m",6.5,7.1500000000000004,19.5,39,4494744.6161140976,"adjoint_solved_fd",4.2508733160563355e-09,0.0001,1
+"S1_G1_H2_D2",1,"Clay_D2",1,"development",0.5,0.10000000000000001,"max_moment","N m",6.5,7.1500000000000004,19.5,39,4494744.6161140976,"adjoint_solved_fd",7.8854099854084339e-08,0.0001,1

@@ -1,0 +1,11 @@
+{
+  "rows": 648,
+  "successful_rows": 621,
+  "inadmissible_rows": 27,
+  "source_tests": 12,
+  "main_geometry_tests": 6,
+  "main_geometry_date_clusters": 4,
+  "fits_use_only_M4_first_five": true,
+  "primary_scale_MPa": 55.0812272393985,
+  "status": "Actual independent experimental comparison with an effective baseline calibration and explicit extrapolation. Adequacy and computability reported separately."
+}

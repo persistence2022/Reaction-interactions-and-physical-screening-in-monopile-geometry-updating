@@ -1,0 +1,4 @@
+check,passed
+ground_limit,1
+load_height_cantilever_identity,1
+continuity_at_load_height,1

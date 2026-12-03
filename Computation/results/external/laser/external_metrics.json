@@ -1,0 +1,19 @@
+{
+  "planned_heldout_groups": 4,
+  "heldout_groups_with_predictions": 2,
+  "planned_all_targets": 63,
+  "numerically_valid_targets": 45,
+  "response_domain_out_targets": 6,
+  "max_residual": 9.42078537305896e-10,
+  "sensitivity_max_relative": {
+    "mesh80": 3.146215861120178e-05,
+    "nu035": 0.001187316738016366,
+    "kappa060": 0.005181423149864287
+  },
+  "toe_H_conic_admissibility_roots_at_Dr081": [
+    6.957928971604482,
+    11.026167013706717
+  ],
+  "calibration_search_candidates": 25,
+  "scope": "Exploratory conditional comparison after source repair. T1 remains source quality diagnostic. No independent soil, diameter or field validation."
+}

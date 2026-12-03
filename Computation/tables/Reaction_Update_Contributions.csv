@@ -1,0 +1,5 @@
+output,unit,contexts,p_largest_absolute_allocation,m_largest_absolute_allocation,Hb_largest_absolute_allocation,Mb_largest_absolute_allocation,higher_order_absolute_share_min_pct,higher_order_absolute_share_max_pct,maximum_cancellation_index
+displacement,m,54,48,6,0,0,2.4611352973382856,39.80787985285977,0.40026514412614722
+rotation,rad,54,47,7,0,0,1.8422396260832321,40.011885658590785,0.40422303210479027
+fixed_moment,N m,54,10,42,0,2,0.84174782007642934,11.429120709212953,0.96528966341571765
+max_moment,N m,54,1,53,0,0,0.28464993895815427,27.599179450263119,0.85576046456342536

@@ -1,0 +1,8 @@
+{
+  "ground_map_error": 0,
+  "load_height_error": 0,
+  "mudline_reconstruction_error": 1.7347234759768071E-17,
+  "rotation_operator_error": 1.7347234759768071E-18,
+  "centrifuge_mapping_error": 2.7755575615628914E-17,
+  "passed": true
+}

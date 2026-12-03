@@ -1,0 +1,11 @@
+# Physical screening diagnostic
+
+This diagnostic was specified on 2 December 2026 after the MIDAS prediction files had been created. It reuses the displacement and initial-rotation thresholds fixed for the numerical H3 benchmark before those physical predictions. It is an exploratory connection between numerical screening and physical observations, without refitting or policy selection.
+
+Use only the primary MIDAS variant and the six dense dry geometry evaluation tests M1, M2, M3, M7, M9 and M10. Preserve all nine prescribed targets for each test. M1 and M0 denote the existing updated and frozen reaction-diameter models, respectively. Unavailable or failed predictions are abstentions. The shared dates form four conservative clusters. Neither individual targets nor shared specimens are assumed independent.
+
+Report displacement-only, section-rotation-only and joint decisions. A pass requires the absolute response to be strictly below 0.2 m or 0.5 degrees as applicable. These prototype-scale limits come from a separate public conceptual design. They are a diagnostic reference and are not acceptance limits assigned by the MIDAS experiment or a specific project design authority.
+
+The supplied observed rotation is a derived two-LVDT quantity. Reconstruct the section rotation as the negative supplied rotation in radians plus H divided by GA. Use the measured aluminium modulus and exact annular geometry, with Poisson ratio 0.30 and shear factor 0.50 inherited from the frozen MIDAS model. This conversion is conditional on the same beam observation assumptions. The displacement-only decision does not require this rotation conversion. Preserve signed margins to both limits and the joint decision boundary. Compare like outputs with the predicted mudline displacement and predicted section rotation.
+
+Count false acceptance, false rejection, abstention, observed passing and failing states, and evaluable states for each test, each date cluster and the complete planned set. No confidence interval is inferred from the 54 related targets. These counts measure this diagnostic under its declared observation model. They do not establish physical safety, cyclic performance or a field economic benefit.

@@ -1,0 +1,12 @@
+{
+  "Gref_Pa": 18524772.550042406,
+  "objective": 0.003182810249717309,
+  "fit_test": "T7",
+  "measurement": "laser1 at z=-4m",
+  "parameter_count": 1,
+  "analysis_status": "Exploratory source-repaired evaluation",
+  "matlab_version": "24.2.0.2712019 (R2024b)",
+  "frozen_utc": "2026-12-01T16:59:56Z",
+  "protocol_sha256": "9654ab6364feba7679df59a4a7ae50572050e33ad2a574d5dbc2840e562851e1",
+  "search_boundary": false
+}

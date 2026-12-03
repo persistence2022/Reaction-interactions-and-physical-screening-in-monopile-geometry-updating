@@ -1,0 +1,11 @@
+{
+  "matlab": "24.2.0.2712019 (R2024b)",
+  "computer": "PCWIN64",
+  "mode": "mesh80_tol1e8",
+  "model_key": "50d86b4d65e658d3483355ee4cd8961f2ac419dfc7bd17cf3d7ec1c7447044f4",
+  "cases": 192,
+  "elapsed_s": 40.3056891,
+  "largest_reference_difference": 1.2260655454993943e-07,
+  "reference_failed": 10,
+  "frozen_failed": 12
+}
