@@ -10,6 +10,7 @@ def main():
     assert not destination.exists(), 'Choose a new directory for reproduction'
     assert not source.is_relative_to(destination) and not destination.is_relative_to(source), 'Use a separate sibling directory'
     destination.mkdir(parents=True)
+    (destination/'results'/'midas').mkdir(parents=True)
     for name in ['code','plotting','reference','h3/code']:
         shutil.copytree(source/name,destination/name)
     for name in ['h3/Protocol.md','Figure_Register.csv']:

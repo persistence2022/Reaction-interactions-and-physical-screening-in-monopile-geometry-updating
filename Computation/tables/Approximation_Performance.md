@@ -1,4 +1,4 @@
-# Table 3. Approximation performance on the new nominal geometry
+# Table 3. Approximation errors for the complete and response-range G3 evaluations.
 
 | domain | output | method | planned_G3_paths | evaluated_paths | finite_predictions | pass_1pct | pass_5pct | median_error_pct | p90_error_pct | maximum_error_pct | worst_absolute_error | unit | worst_case |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

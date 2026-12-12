@@ -1,4 +1,4 @@
-# Table 7. Numerical screening coverage and common-start costs
+# Table 7. Numerical screening coverage and common-start costs.
 
 |nominal_group|geometry_id|policy|seed|budget|planned|reference_available|reference_unavailable|prediction_unavailable|joint_evaluable|false_accept|false_reject|disagreement|query_count|query_saving_fraction|total_s|solve_all_s|time_saving_fraction|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -13,4 +13,4 @@
 |N4|4|correction_risk|0|0|48|48|0|0|48|0|0|0|0|1.0000|2.8626|2.8813|0.0065|
 |N4|4|margin|0|0|48|48|0|0|48|0|0|0|0|1.0000|2.8626|2.8813|0.0065|
 
-Each nominal group contains 48 planned numerical candidates. Query saving fraction equals one minus query count divided by 48 and is not a total computational saving. Total time includes frozen solves, corrections, ranking, reference queries and failed-start fallback. At zero query budget N1 covers 36 of the 38 available references. A budget of 16 restores coverage to all 38. Time comparisons used to claim a benefit must retain the same reference coverage. N2 through N4 have all 48 references available without queries.
+Each nominal group contains 48 planned numerical candidates. The fraction of queries saved is one minus the query count divided by 48. Time savings include the costs of corrections, ranking and query attempts. Total time includes frozen solves, corrections, ranking, reference queries and failed-start fallback. At zero query budget N1 covers 36 of the 38 available references. A budget of 16 restores coverage to all 38. Time comparisons used to claim a benefit must retain the same reference coverage. N2 through N4 have all 48 references available without queries.

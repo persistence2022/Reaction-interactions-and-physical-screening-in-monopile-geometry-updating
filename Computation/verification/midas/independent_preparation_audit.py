@@ -162,7 +162,7 @@ def main():
         moment_depth_max_error_m=float(ma.moment_depth_max_error_m.max()),
         all_source_time_units='model scale',all_prepared_length_force_moment_units='prototype SI',
         fitted_or_evaluated_model=False,
-        scope='Preparation arithmetic only. Prediction, physical adequacy and H2 conclusions not yet assessed.')
+        scope='Prototype scaling, measurement reconstruction and interpolation at the first upward crossings.')
     assert summary['source_count']==12 and summary['target_count']==108
     assert summary['metadata_relative_max_error']<1e-12
     assert summary['EI_relative_max_error']<1e-12 and summary['G_relative_max_error']<1e-12

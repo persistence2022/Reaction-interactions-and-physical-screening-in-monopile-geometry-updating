@@ -1,4 +1,4 @@
-# Table 5. Supporting experimental transfer under a frozen effective stiffness
+# Table 5. Supporting experimental transfer under a frozen effective stiffness.
 
 | test | role | D_m | L_over_D | h_over_D | planned_targets | available_targets | NRMSE_pct | RMSE_m | maximum_absolute_error_m | response_range_exceedances | geometry_in_published_box | interpretation |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -19,7 +19,7 @@ for j=1:2
  end
  ax=nexttile(t);b=bar(ax,values,'stacked');hold(ax,'on');
  for ch=1:4,b(ch).FaceColor=channelColors(ch,:);b(ch).EdgeColor=[.15 .15 .15];b(ch).LineWidth=.5;end
- yline(ax,0,'-','Color',[.4 .4 .4],'HandleVisibility','off');ylim(ax,[-110 110]);xticks(ax,1:height(ids));xticklabels(ax,ticks);xtickangle(ax,25);
+ yline(ax,0,'-','Color',[.4 .4 .4],'HandleVisibility','off');ylim(ax,[-110 110]);xticks(ax,1:height(ids));xticklabels(ax,ticks);xtickangle(ax,40);
  xlabel(ax,'Soil scenario and diameter change');panel(ax,char('a'+j-1));
  if j==1,ylabel(ax,'Displacement allocation / |\Delta v| (%)');else,ylabel(ax,'Rotation allocation / |\Delta\theta| (%)');end
  legend(ax,labs,'Location','southoutside','Orientation','horizontal','FontSize',8);

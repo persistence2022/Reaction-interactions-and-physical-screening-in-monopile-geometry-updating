@@ -1,4 +1,4 @@
-# Table 6. Per-test physical transfer errors and evaluation coverage
+# Table 6. Physical transfer errors, configuration coverage and observation-map effects.
 
 |test_id|role|Test date|D_m|L_m|medium|M0_lvdt1_NRMSE_pct|M0_lvdt2_NRMSE_pct|M0_mudline_displacement_NRMSE_pct|M0_derived_rotation_NRMSE_pct|M1_lvdt1_NRMSE_pct|M1_lvdt2_NRMSE_pct|M1_mudline_displacement_NRMSE_pct|M1_derived_rotation_NRMSE_pct|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|

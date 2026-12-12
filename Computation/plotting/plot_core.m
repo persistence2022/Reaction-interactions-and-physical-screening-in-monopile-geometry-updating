@@ -24,15 +24,15 @@ ax=nexttile(t);hold(ax,'on');
 xx=linspace(5,10,100);fill(ax,[xx fliplr(xx)],[2*xx fliplr(6*xx)],[.94 .94 .94],'EdgeColor','none');
 for g=1:3
  d=D(D.geometry_id==g,:);scatter(ax,d.D0_m(1),d.L_m(1),50,V.geometryColors(g,:),geoMarkers{g},'filled');
- text(ax,d.D0_m(1)+.10,d.L_m(1),sprintf('G%d',g),'FontName','Times New Roman','FontSize',9);
+ text(ax,d.D0_m(1)+.22,d.L_m(1),sprintf('G%d',g),'FontName','Times New Roman','FontSize',9);
 end
 xlabel(ax,'Nominal diameter (m)');ylabel(ax,'Embedded length (m)');xlim(ax,[5 10]);ylim(ax,[10 62]);panel(ax,'a');
 ax=nexttile(t);hold(ax,'on');
 for g=1:3,d=D(D.geometry_id==g,:);plot(ax,d.L_m(1)/d.D0_m(1),d.h_m(1)/d.D0_m(1),geoMarkers{g},'Color',V.geometryColors(g,:),'MarkerFaceColor',V.geometryColors(g,:),'MarkerSize',7,'DisplayName',sprintf('G%d',g));end
-xlabel(ax,'L/D_0');ylabel(ax,'h/D_0');xlim(ax,[2 6]);ylim(ax,[5 15]);legend(ax,'Location','southoutside','Orientation','horizontal');panel(ax,'b');
+xlabel(ax,'L/D_0');ylabel(ax,'h/D_0');xlim(ax,[2 6]);ylim(ax,[5 15]);legend(ax,'Location','northwest','Orientation','horizontal');panel(ax,'b');
 ax=nexttile(t);hold(ax,'on');
 for k=1:3,d=sortrows(D(D.soil_id==k,:),'D0_m');plot(ax,d.D0_m,d.Href_N/1e6,'Color',V.soilColors(k,:),'LineStyle',loadStyles{k},'Marker',geoMarkers{k},'LineWidth',1.4,'DisplayName',soils{k});end
-xlabel(ax,'Nominal diameter (m)');ylabel(ax,'Reference force (MN)');xlim(ax,[6.3 9.2]);legend(ax,'Location','southoutside','Orientation','horizontal');panel(ax,'c');
+xlabel(ax,'Nominal diameter (m)');ylabel(ax,'Reference force (MN)');xlim(ax,[6.3 9.2]);legend(ax,'Location','northwest','Orientation','vertical');panel(ax,'c');
 ax=nexttile(t);hold(ax,'on');
 a=unique(P(:,{'diameter_step','load_fraction'}));scatter(ax,100*a.diameter_step,a.load_fraction,55,V.qualitative(1,:),'o','filled');
 xlabel(ax,'Diameter change (%)');ylabel(ax,'H/H_{ref}');xlim(ax,[-12 12]);ylim(ax,[0 1.1]);xticks(ax,[-10 2.5 5 10]);yticks(ax,[.1 .5 1]);panel(ax,'d');
@@ -44,11 +44,11 @@ for j=1:2
   ax=nexttile(t);hold(ax,'on');
   for l=1:3
    lf=[.1 .5 1];a=P(P.geometry_id==3&P.soil_id==k&P.quantity==qnames(j)&P.method=="T1"&P.load_fraction==lf(l),:);a=sortrows(a,'diameter_step');
-   plot(ax,100*a.diameter_step,100*(a.frozen_response./a.reference_response-1),'Color',clr.M0,'LineStyle','--','Marker','s','MarkerFaceColor','white','MarkerSize',3.5,'LineWidth',1.4,'DisplayName',sprintf('H/H_{ref} = %g',lf(l)));
+   plot(ax,100*a.diameter_step,100*(a.frozen_response./a.reference_response-1),'Color',V.qualitative(l,:),'LineStyle',loadStyles{l},'Marker',geoMarkers{l},'MarkerFaceColor','white','MarkerSize',3.5,'LineWidth',1.4,'DisplayName',sprintf('H/H_{ref} = %g',lf(l)));
    endValues(l)=100*(a.frozen_response(end)/a.reference_response(end)-1);
   end
   yline(ax,0,':','Color',[.5 .5 .5],'HandleVisibility','off');xlabel(ax,'Diameter change (%)');ylabel(ax,[qlabels{j} ' bias (%)']);
-  xlim(ax,[-11 15]);top_margin(ax,.16);endpoint_labels(ax,10,11.1,endValues,lf);
+  xlim(ax,[-11 15]);top_margin(ax,.16);endpoint_labels(ax,10,11.6,endValues,lf);
   condition(ax,soils{k});panel(ax,char('a'+(j-1)*3+k-1));
  end
 end
@@ -94,14 +94,14 @@ for j=1:2
   ax=nexttile(t);hold(ax,'on');
   for l=1:3
    lf=[.1 .5 1];a=sortrows(S(S.geometry_id==3&S.quantity==qnames(j)&S.soil_id==k&S.load_fraction==lf(l),:),'soil_step');
-   plot(ax,100*a.soil_step,a.absolute_remainder,'Color',clr.T1,'LineStyle',':','Marker','^','MarkerFaceColor','white','MarkerSize',3.5,'LineWidth',1.4,'DisplayName',sprintf('H/H_{ref} = %g',lf(l)));
-   text(ax,10.6,a.absolute_remainder(end),sprintf('%g',lf(l)),'FontName','Times New Roman','FontSize',8,'Color',neutral,'VerticalAlignment','middle');
+   plot(ax,100*a.soil_step,a.absolute_remainder,'Color',V.qualitative(l,:),'LineStyle',loadStyles{l},'Marker',geoMarkers{l},'MarkerFaceColor','white','MarkerSize',3.5,'LineWidth',1.4,'DisplayName',sprintf('H/H_{ref} = %g',lf(l)));
+   text(ax,11.05,a.absolute_remainder(end),sprintf('%g',lf(l)),'FontName','Times New Roman','FontSize',8,'Color',neutral,'VerticalAlignment','middle');
    if l==3&&height(a)>0,plot(ax,100*a.soil_step,a.absolute_remainder(end)*(a.soil_step/a.soil_step(end)).^2,':','Color',V.reference,'HandleVisibility','off');end
   end
   set(ax,'XScale','log','YScale','log');xticks(ax,[2.5 5 10]);xticklabels(ax,{'2.5','5','10'});xlabel(ax,'Remaining \DeltaD_s/D_0 (%)');
   if j==1,ylabel(ax,'Absolute remainder (m)');else,ylabel(ax,'Absolute remainder (rad)');end
   if strcmp(ax.XScale,'log'),xlim(ax,[2.2 15]);else,xlim(ax,[-11 13]);end
-  top_margin(ax,.16);condition(ax,soils{k});panel(ax,char('a'+(j-1)*3+k-1));
+  top_margin(ax,.16);yticks(ax,10.^(ceil(log10(ax.YLim(1))):2:floor(log10(ax.YLim(2)))));condition(ax,soils{k});panel(ax,char('a'+(j-1)*3+k-1));
  end
 end
 reg=finish(reg,f,'finite_step_remainder',out,{S(S.geometry_id==3,:)},{'fixed_beam_remainders'},'H1','Remainder scaling along a fixed-beam update path');
@@ -112,7 +112,7 @@ for j=1:2
  b=bar(ax,100*[a.p_main a.other_main a.interaction]./abs(a.Q11),'stacked');
  for k=1:3,b(k).FaceColor=groupColors(k,:);b(k).EdgeColor=[.15 .15 .15];b(k).LineWidth=.6;end
  xticks(ax,1:height(a));labels=strings(height(a),1);for k=1:height(a),labels(k)=sprintf('S%d %+g%%',a.soil_id(k),100*a.diameter_step(k));end
- xticklabels(ax,labels);xtickangle(ax,25);shortq={'v','\theta'};ylabel(ax,[shortq{j} ' contribution (% of |Q_U|)']);panel(ax,char('a'+j-1));
+ xticklabels(ax,labels);xtickangle(ax,40);shortq={'v_0','\theta_0'};ylabel(ax,[shortq{j} ' contribution (% of |Q_U|)']);panel(ax,char('a'+j-1));
  if j==2,legend(ax,{'p update','Other updates','Interaction'},'Location','southoutside','Orientation','horizontal','FontSize',8);end
 end
 for j=1:2
@@ -120,7 +120,7 @@ for j=1:2
  for k=1:3
   a=F(F.quantity==qnames(j)&F.soil_id==k,:);scatter(ax,100*(a.p_main+a.other_main)./abs(a.Q11),100*a.interaction./abs(a.Q11),28,V.soilColors(k,:),geoMarkers{k},'DisplayName',soils{k});
  end
- xline(ax,0,':','HandleVisibility','off');yline(ax,0,':','HandleVisibility','off');xlabel(ax,'Main effects (% of |Q_U|)');shortq={'v','\theta'};ylabel(ax,[shortq{j} ' interaction (% of |Q_U|)']);panel(ax,char('c'+j-1));
+ xline(ax,0,':','HandleVisibility','off');yline(ax,0,':','HandleVisibility','off');xlabel(ax,'Main effects (% of |Q_U|)');shortq={'v_0','\theta_0'};ylabel(ax,[shortq{j} ' interaction (% of |Q_U|)']);panel(ax,char('c'+j-1));
  if j==2,legend(ax,'Location','southoutside','Orientation','horizontal','FontSize',8);end
 end
 reg=finish(reg,f,'reaction_interactions',out,{F},{'factorial_equilibria'},'H1','Channel update effects and nonlinear interaction');
@@ -177,7 +177,7 @@ for j=1:2
    if m==1,rr=b.frc1_residual;else,rr=b.frc2_residual;end
    scatter(ax,max(rr,1e-15),max(100*a.output_scaled_error,1e-12),30,V.soilColors(k,:),geoMarkers{k},'HandleVisibility','off');
   end
-  set(ax,'XScale','log','YScale','log');xlabel(ax,[char(method) ' normalized residual']);ylabel(ax,[qlabels{j} ' error (%)']);panel(ax,char('a'+(j-1)*2+m-1));
+  set(ax,'XScale','log','YScale','log');xlabel(ax,[char(method) ' normalised residual']);ylabel(ax,[qlabels{j} ' error (%)']);panel(ax,char('a'+(j-1)*2+m-1));
   if j==2&&m==2
    for k=1:3,plot(ax,nan,nan,'LineStyle','none','Marker',geoMarkers{k},'Color',V.soilColors(k,:),'MarkerSize',5,'DisplayName',soils{k});end
    legend(ax,'Location','southoutside','Orientation','horizontal','FontSize',8);
@@ -190,7 +190,7 @@ reg=finish(reg,f,'residual_output_error',out,{C,P(P.geometry_id==3,:)},{'residua
 ax=nexttile(t);a=N(N.check=="adjoint_solved_fd",:);semilogy(ax,1:height(a),max(a.value,1e-16),'o','Color',V.qualitative(1,:),'MarkerSize',5);hold(ax,'on');yline(ax,1e-4,'--','Color',[.5 .5 .5],'HandleVisibility','off');xlabel(ax,'Verification case');ylabel(ax,'Derivative relative difference');panel(ax,'a');
 ax=nexttile(t);a=N(startsWith(N.check,"mesh_endpoint"),:);
 for j=1:4,b=a(a.quantity==qnames(j),:);plot(ax,j+linspace(-.12,.12,height(b))',100*b.value,geoMarkers{mod(j-1,3)+1},'Color',V.outputColors(j,:));hold(ax,'on');end
-xticks(ax,1:4);xticklabels(ax,{'v','\theta','M(0.37L)','M_{max}'});xlim(ax,[.7 4.3]);ylabel(ax,'Mesh response difference (%)');panel(ax,'b');
+xticks(ax,1:4);xticklabels(ax,{'v_0','\theta_0','M(0.37L)','M_{max}'});xlim(ax,[.7 4.3]);ylabel(ax,'Mesh response difference (%)');panel(ax,'b');
 ax=nexttile(t);semilogy(ax,1:height(C),max(C.warm_max_output_error,1e-16),'x','Color',V.models.Newton,'MarkerSize',4);xlabel(ax,'Finite-update path');ylabel(ax,'Relative difference to zero start');panel(ax,'c');
 ax=nexttile(t);semilogy(ax,1:height(K),max(K.value,1e-16),'o','Color',V.qualitative(1,:),'MarkerSize',5);xlabel(ax,'Key-module check');ylabel(ax,'Recorded check error');panel(ax,'d');
 reg=finish(reg,f,'numerical_verification',out,{N,K,C},{'numerical_checks','module_checks','warm_start_check'},'Implementation','Implementation and discretization checks');
@@ -205,26 +205,27 @@ end
 for j=1:2
  ax=nexttile(t);a=M(M.quantity==qnames(j),:);scatter(ax,a.exact_gap,a.path_integral,28,V.outputColors(j,:),'o');hold(ax,'on');lims=[min([a.exact_gap;a.path_integral]) max([a.exact_gap;a.path_integral])];plot(ax,lims,lims,':','Color',[.6 .6 .6]);
  if j==1,u='m';else,u='rad';end
- xlabel(ax,['Direct finite difference (' u ')']);ylabel(ax,['Five-node path integral (' u ')']);panel(ax,char('c'+j-1));
+ xlabel(ax,['Direct endpoint change (' u ')']);ylabel(ax,['Five-node path integral (' u ')']);panel(ax,char('c'+j-1));
 end
 reg=finish(reg,f,'path_integral',out,{M},{'path_integral_checks'},'H1','Finite-path integration and quadrature checks');
 
 for j=1:3
  f=figure('Visible','off','Color','w','Units','centimeters','Position',[1 1 18 15],'Renderer','painters');
  for m=1:3
-  left=.095+(m-1)/3;ax=axes(f,'Position',[left .21 .225 .72]);a=sortrows(P(P.quantity==qnames(j)&P.method==methods(m),:),{'soil_id','geometry_id','load_fraction','diameter_step'});
+  left=.111+(m-1)*.297;ax=axes(f,'Position',[left .196 .268 .742]);a=sortrows(P(P.quantity==qnames(j)&P.method==methods(m),:),{'soil_id','geometry_id','load_fraction','diameter_step'});
   matrix=reshape(100*a.output_scaled_error,4,[])';hold(ax,'on');
   cmap=parula(128);
   for rr=1:size(matrix,1),for cc=1:size(matrix,2)
-   vv=log10(max(matrix(rr,cc),1e-10));ci=min(128,max(1,1+floor((vv+6)/8*127)));
+   vv=log10(max(matrix(rr,cc),1e-10));ci=min(128,max(1,1+floor((vv+6)/8*128)));
    rectangle(ax,'Position',[cc-.5 rr-.5 1 1],'FaceColor',cmap(ci,:),'EdgeColor','none');
   end,end
   xlim(ax,[.5 4.5]);ylim(ax,[.5 27.5]);
   xticks(ax,1:4);xticklabels(ax,{'-10','2.5','5','10'});xlabel(ax,[char(methods(m)) ' diameter change (%)']);
   yticks(ax,1:27);labs=strings(27,1);n=0;
   for soil=1:3,for g=1:3,for h=[.1 .5 1],n=n+1;labs(n)=sprintf('S%d G%d H%.1f',soil,g,h);end,end,end
-  yticklabels(ax,labs);ax.FontSize=8;ax.YDir='reverse';panel(ax,char('a'+m-1));ax.FontSize=8;grid(ax,'off');
-  cb=axes(f,'Position',[left .075 .225 .022]);hold(cb,'on');
+  if m==1,yticklabels(ax,labs);else,yticklabels(ax,[]);end;for cut=[9.5 18.5],line(ax,[.5 4.5],[cut cut],'Color',[1 1 1],'LineWidth',.85,'Tag','SoilBoundary');end;ax.FontSize=8;ax.YDir='reverse';panel(ax,char('a'+m-1));ax.FontSize=8;grid(ax,'off');
+  if m~=3,continue;end
+  cb=axes(f,'Position',[.245 .077 .56 .022]);hold(cb,'on');
   for kk=1:128,rectangle(cb,'Position',[-6+(kk-1)/128*8 0 8/128 1],'FaceColor',cmap(kk,:),'EdgeColor','none');end
   set(cb,'XLim',[-6 2],'YLim',[0 1],'XTick',[-6 -4 -2 0 2],'YTick',[],'FontName','Times New Roman','FontSize',8,'Box','on','LineWidth',.6,'TickDir','out');
   xlabel(cb,'log_{10} output error (%)','FontName','Times New Roman','FontSize',8);
@@ -271,7 +272,7 @@ y=ylim(ax);if strcmp(ax.YScale,'log'),span=diff(log10(y));y=[10^(log10(y(1))-.02
 end
 
 function endpoint_labels(ax,xend,xlabel,values,loads)
-[v,order]=sort(values);range=diff(ylim(ax));gap=.065*range;positions=v;
+[v,order]=sort(values);range=diff(ylim(ax));gap=.122*range;positions=v;
 for n=2:numel(v),positions(n)=max(positions(n),positions(n-1)+gap);end
 for n=1:numel(v)
  if abs(positions(n)-v(n))>eps(range),plot(ax,[xend+.15 xlabel-.1],[v(n) positions(n)],'-','Color',[.45 .45 .45],'LineWidth',.5,'HandleVisibility','off');end

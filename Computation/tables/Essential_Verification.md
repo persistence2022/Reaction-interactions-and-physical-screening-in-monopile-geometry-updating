@@ -1,4 +1,4 @@
-# Table 2. Essential numerical and observation verification
+# Table 2. Numerical and observation checks supporting the evaluation.
 
 | check | criterion | observed | status | scope |
 | --- | --- | --- | --- | --- |

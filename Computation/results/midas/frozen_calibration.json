@@ -3,38 +3,160 @@
     {
       "variant": "primary",
       "exponent": 0.5,
-      "Gref_Pa": 55081227.2393985,
+      "Gref_Pa": 5.50812272393985E+7,
       "loss": 0.0006266693975357033,
       "grid_boundary": false,
       "fit_test": "M4",
       "fit_targets": 5,
       "fit_channels": 2,
-      "code_input_key": "c681a3ad160a44da4c06d287809caf8e3d47330bb139202355882c57a7c698ed"
+      "code_input_key": "15ddfb4dafc4a25ccedee8842eadf882c6421d6b3943708197064df64dfcf77a"
     },
     {
       "variant": "lower_exponent",
       "exponent": 0.35,
-      "Gref_Pa": 54601641.42235884,
+      "Gref_Pa": 5.4601641422358841E+7,
       "loss": 0.0005488504400421243,
       "grid_boundary": false,
       "fit_test": "M4",
       "fit_targets": 5,
       "fit_channels": 2,
-      "code_input_key": "c681a3ad160a44da4c06d287809caf8e3d47330bb139202355882c57a7c698ed"
+      "code_input_key": "15ddfb4dafc4a25ccedee8842eadf882c6421d6b3943708197064df64dfcf77a"
     },
     {
       "variant": "higher_exponent",
       "exponent": 0.65,
-      "Gref_Pa": 55550652.3947497,
-      "loss": 0.0006739436183558359,
+      "Gref_Pa": 5.55506523947497E+7,
+      "loss": 0.00067394361835583592,
       "grid_boundary": false,
       "fit_test": "M4",
       "fit_targets": 5,
       "fit_channels": 2,
-      "code_input_key": "c681a3ad160a44da4c06d287809caf8e3d47330bb139202355882c57a7c698ed"
+      "code_input_key": "15ddfb4dafc4a25ccedee8842eadf882c6421d6b3943708197064df64dfcf77a"
     }
   ],
-  "code_input_key": "c681a3ad160a44da4c06d287809caf8e3d47330bb139202355882c57a7c698ed",
+  "identity": [
+    {
+      "path": "code/core_accepted_evidence.m",
+      "sha256": "a3a6fa62beb1711729c0805b7742a88d36c9da46544f29bf051a9f7f056df84d"
+    },
+    {
+      "path": "code/core_write.m",
+      "sha256": "019be0a6716130fd67e0aa6541760e731cba096800a4186c1c1d64413d4d2467"
+    },
+    {
+      "path": "code/midas/midas_checks.m",
+      "sha256": "4fbd2558ca57ec0f1f56a3fbdc031236bcdc1fbd27857f1ff2c8e882bc17981c"
+    },
+    {
+      "path": "code/midas/midas_identity.m",
+      "sha256": "c6340a76d008be9734413dd3b5a7a28df16b1653d30c4e85c8808d89a546f0d7"
+    },
+    {
+      "path": "code/midas/midas_model.m",
+      "sha256": "4e7afb350d1137612f93f9021863fb9f8957ea250f8957ac2a0bb8495530f4dd"
+    },
+    {
+      "path": "code/midas/midas_predict.m",
+      "sha256": "396bea6f832b4209696527374d0887876dfb2050330d5245dbed07980f3b1779"
+    },
+    {
+      "path": "code/midas/midas_sensor.m",
+      "sha256": "5177baaf705844a37a44b8dd4254e4cf9c211ca2160668ae427325c111de7e1a"
+    },
+    {
+      "path": "code/midas/prepare_midas.py",
+      "sha256": "7a864aecb1b29d27f1f267021e3ea1749f6df47f72892823d352c5ec60b126d2"
+    },
+    {
+      "path": "code/midas/run_midas_transfer.m",
+      "sha256": "ab577c92eec00c22c28a7221a872c768c3b1c26fc95e7039d11c4880c58a8086"
+    },
+    {
+      "path": "code/model/pisa_model/compare_openpile_curves.m",
+      "sha256": "d18b0efb3f7d55e735d6d03803995eede09d9153e844c1a2ecdaa1304f203cbb"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_assemble.m",
+      "sha256": "6a2026ea562a7682043e72a47ea6cf180ae434c65f936313c14d987539c435ba"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_beam_curvature.m",
+      "sha256": "0e7ff7142ae4364a5588847b96d240e8ebf941679fb15e8bad8d0d672e86877b"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_config.m",
+      "sha256": "21b7c6993d459b741c6a6461bd4c64d9ae16cb0fcd51e7a868359fd3f5a3dfb4"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_conic.m",
+      "sha256": "5172e0738e47201d37fc519779a01247d66db46047f31a15b659527394318641"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_dunkirk_soil.m",
+      "sha256": "445f70ac70f5d72fd8a5e82d94a70270249c5cebe18032caa853e03a40834bce"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_parameters.m",
+      "sha256": "0beea134154c42a68a1bb5bd78072ef75cec8a8b5387f96f5c70a857326e21ec"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_reactions.m",
+      "sha256": "dc6b4610d9d537cb509bf8dcf998176cd225acb16b544ef2b997fcf902e67b58"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_residual.m",
+      "sha256": "5b5ec64aa17dde39ea68b5dbfea2098decf2a806d22571c766302b40a75a418d"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_shape.m",
+      "sha256": "7a5c6712b79c8cdbf79c3910356ea1da8fa4b9b2a23d6d5c7a5ce08e52482636"
+    },
+    {
+      "path": "code/model/pisa_model/pisa_soil_at.m",
+      "sha256": "3d28dbeed29cc8dbbd38ddd568c58b846dee0800f1782abdaf032e9f2d78ccd5"
+    },
+    {
+      "path": "code/model/pisa_model/run_cowden_profile_verification.m",
+      "sha256": "2d47acb989b2928a06c67197fa67d7bd022f930161a11f65caf21cda36559883"
+    },
+    {
+      "path": "code/model/pisa_model/run_pisa_crosschecks.m",
+      "sha256": "dbcea0f12194b0cc7ae2b1c66159941d3e4d53f12d5765709eac186fb92b27fc"
+    },
+    {
+      "path": "code/model/pisa_model/run_pisa_smoke.m",
+      "sha256": "2fc37fe7170e268b8b86b41a169c7cb96a2530ba44f9cabba8fad9a8a4e0d161"
+    },
+    {
+      "path": "code/model/pisa_model/run_pisa_verification.m",
+      "sha256": "3193e227a8d55b422e64771c526fbf6de82f71103e97db5950673ea5d05a318e"
+    },
+    {
+      "path": "code/model/pisa_model/solve_pisa.m",
+      "sha256": "9cda494748212084b7d3bdc83032e42580816188da8e394cb9c55414db67d50f"
+    },
+    {
+      "path": "reference/midas_transfer/metadata.csv",
+      "sha256": "b1a6847120fb8b484b890e647d2c91d78ac1bb32bae284dd7219e3c9e9130965"
+    },
+    {
+      "path": "reference/midas_transfer/moment_targets.csv",
+      "sha256": "559e0a18b38025598f5748724fe0aa6619de0081fae1031ec84a457790c5f100"
+    },
+    {
+      "path": "reference/midas_transfer/source_manifest.csv",
+      "sha256": "63011611dbd12331feff19d72e7beeba28af838477d05c4707efb1931c3fa362"
+    },
+    {
+      "path": "reference/midas_transfer/targets.csv",
+      "sha256": "2f70ed58ba41a7a7aeaffe5699a7cfca720d122d269cb1453db96682deec2bf8"
+    },
+    {
+      "path": "verification/midas/analysis_protocol.md",
+      "sha256": "e9cf830bb83065c5db31558ff9020a63392570c0b703bbd69caca4d3dcd2d7e0"
+    }
+  ],
+  "code_input_key": "15ddfb4dafc4a25ccedee8842eadf882c6421d6b3943708197064df64dfcf77a",
   "calibration_input_scope": "M4 first five force targets and both raw LVDTs",
   "matlab": "24.2.0.2712019 (R2024b)"
 }

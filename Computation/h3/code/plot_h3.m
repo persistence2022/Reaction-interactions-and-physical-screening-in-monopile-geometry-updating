@@ -9,15 +9,15 @@ set(groot,'defaultAxesFontName','Times New Roman','defaultTextFontName','Times N
 u=max(abs([R.v_ref_m R.theta_ref_rad])./[.2 deg2rad(.5)],[],2);v=max(abs([F.v_two_m F.theta_two_rad])./[.2 deg2rad(.5)],[],2);v0=max(abs([F.v_frozen_m F.theta_frozen_rad])./[.2 deg2rad(.5)],[],2);
 f=newfig();t=tiledlayout(2,2,'Padding','compact','TileSpacing','compact');
 ax=nexttile;hold on;Y=zeros(4,3);for g=1:4,for j=1:3,names=["M0" "FRC1" "FRC2"];Y(g,j)=B.false_accept(B.geometry_id==g&B.method==names(j));end,end
-h=bar(1:4,Y,'grouped');for j=1:3,h(j).FaceColor=modelColors(j,:);h(j).EdgeColor=modelColors(j,:);end;h(1).FaceColor='none';h(1).LineStyle='--';h(2).LineStyle='-.';
-xlabel('Nominal geometry group');ylabel('False acceptances');ylim([0 2.8]);xticks(1:4);xticklabels({'N1','N2','N3','N4'});yticks(0:2);legend(h,{'M0','FRC1','FRC2'},'Location','northoutside','Orientation','horizontal','Box','off');tag(ax,'a');
+h=bar(1:4,Y,'grouped');for j=1:3,h(j).FaceColor=modelColors(j,:);h(j).EdgeColor=modelColors(j,:);end;h(1).FaceColor=[1 .945 .79];h(1).LineStyle='--';h(1).LineWidth=1.15;h(2).LineStyle='-.';
+xlabel('Nominal geometry group');ylabel('False acceptances');ylim([0 2.8]);xticks(1:4);xticklabels({'N1','N2','N3','N4'});yticks(0:2);legend(h,{'M0','FRC1','FRC2'},'Location','southoutside','Orientation','horizontal','Box','off');tag(ax,'a');
 ax=nexttile;counts=zeros(4,3);for g=1:4,ix=F.geometry_id==g;counts(g,:)=[sum(ix&refok&u<1),sum(ix&refok&u>=1),sum(ix&~refok)];end
 h=bar(1:4,counts,'stacked');h(1).FaceColor=V.status.pass;h(2).FaceColor=V.status.reject;h(3).FaceColor=V.status.unavailable;
-ylim([0 54]);xticks(1:4);xticklabels({'N1','N2','N3','N4'});xlabel('Nominal geometry group');ylabel('Planned candidates');legend(h,{'Pass','Reject','Unresolved'},'Location','northoutside','Orientation','horizontal','Box','off');tag(ax,'b');
+ylim([0 54]);xticks(1:4);xticklabels({'N1','N2','N3','N4'});xlabel('Nominal geometry group');ylabel('Planned candidates');legend(h,{'Pass','Reject','Unresolved'},'Location','southoutside','Orientation','horizontal','Box','off');tag(ax,'b');
 ax=nexttile;hold on;marks={'o','s','^','d'};hh=gobjects(4,1);for g=1:4,ix=F.geometry_id==g&refok&known;hh(g)=scatter(u(ix),v(ix),20,colors(g,:),marks{g});end
-plot([.005 20],[.005 20],'-','Color',[34 34 34]/255);xline(1,':','Color',[.3 .3 .3]);yline(1,':','Color',[.3 .3 .3]);set(ax,'XScale','log','YScale','log');xlim([.01 10]);ylim([.01 10]);xlabel('Reference utilisation');ylabel('FRC2 utilisation');legend(hh,{'N1','N2','N3','N4'},'Location','northoutside','Orientation','horizontal','Box','off');tag(ax,'c');
-ax=nexttile;hold on;for g=1:4,ix=F.geometry_id==g&refok&isfinite(v0);scatter(u(ix),v0(ix),23,colors(g,:),marks{g},'filled');end
-plot([.5 1.5],[.5 1.5],'-','Color',[34 34 34]/255);xline(1,':','Color',[.3 .3 .3]);yline(1,':','Color',[.3 .3 .3]);xlim([.5 1.5]);ylim([.5 1.5]);axis square;xlabel('Reference utilisation');ylabel('M0 utilisation');tag(ax,'d');
+identity=plot([.01 20],[.01 20],'--','Color',[.42 .46 .50],'LineWidth',.85,'HandleVisibility','off');set(identity,'HandleVisibility','on');uistack(identity,'bottom');set(identity,'HandleVisibility','off');xline(1,':','Color',[.3 .3 .3]);yline(1,':','Color',[.3 .3 .3]);set(ax,'XScale','log','YScale','log');xlim([.01 20]);ylim([.01 20]);xlabel('Reference utilisation');ylabel('FRC2 utilisation');legend(hh,{'N1','N2','N3','N4'},'Location','southoutside','Orientation','horizontal','Box','off');tag(ax,'c');
+ax=nexttile;hold on;for g=1:4,ix=F.geometry_id==g&refok&isfinite(v0);scatter(u(ix),v0(ix),20,colors(g,:),marks{g});end
+identity=plot([.5 1.5],[.5 1.5],'--','Color',[.42 .46 .50],'LineWidth',.85,'HandleVisibility','off');set(identity,'HandleVisibility','on');uistack(identity,'bottom');set(identity,'HandleVisibility','off');xline(1,':','Color',[.3 .3 .3]);yline(1,':','Color',[.3 .3 .3]);xlim([.5 1.5]);ylim([.5 1.5]);xlabel('Reference utilisation');ylabel('M0 utilisation');tag(ax,'d');
 savefigs(f,figdir,'screening_evidence');
 
 f=newfig();t=tiledlayout(2,2,'Padding','compact','TileSpacing','loose');
@@ -45,21 +45,21 @@ ax=nexttile;hold on;means=zeros(numel(budgets),3);for j=1:3,names=["correction_r
 end
 fill([budgets;flipud(budgets)],[lo;flipud(hi)],.14*policyColors(3,:)+.86,'FaceAlpha',1,'EdgeColor','none','HandleVisibility','off');
 for j=1:3,styles={'-o','--s','-.^'};hh(j)=plot(budgets,means(:,j),styles{j},'Color',policyColors(j,:),'MarkerSize',4);end
-yline(38,':','Color',[34 34 34]/255);xlim([-1 49]);ylim([35.5 38.3]);yticks(36:38);xticks([0 8 16 24 48]);xlabel('Attempted reference queries');ylabel('Jointly evaluable candidates in N1');lg=legend(hh(1:3),{'Correction risk','Margin','Random'},'Orientation','horizontal','Box','off');lg.Layout.Tile='north';tag(ax,'a');
-ax=nexttile;hold on;for g=1:4,ix=F.geometry_id==g&valid;scatter(u(ix),ev(ix)*100,22,colors(g,:),marks{g});end
-set(ax,'XScale','log','YScale','log');xlabel('Reference utilisation');ylabel('Displacement mesh change (%)');tag(ax,'b');
-ax=nexttile;hold on;for g=1:4,ix=F.geometry_id==g&valid;scatter(u(ix),et(ix)*100,22,colors(g,:),marks{g});end
-set(ax,'XScale','log','YScale','log');xlabel('Reference utilisation');ylabel('Rotation mesh change (%)');tag(ax,'c');
+yline(38,':','Color',[34 34 34]/255);xlim([-1 49]);ylim([35.5 38.3]);yticks(36:38);xticks([0 8 16 24 48]);xlabel('Attempted reference queries');ylabel('Jointly evaluable candidates in N1');lg=legend(hh(1:3),{'Correction risk','Margin','Random'},'Location','southoutside','Orientation','horizontal','Box','off');lg.ItemTokenSize=[17,12];tag(ax,'a');
+ax=nexttile;hold on;for g=1:4,ix=F.geometry_id==g&valid;hg(g)=scatter(u(ix),ev(ix)*100,22,colors(g,:),marks{g});end
+set(ax,'XScale','log','YScale','log');xlabel('Reference utilisation');ylabel('Displacement mesh change (%)');legend(hg,{'N1','N2','N3','N4'},'Location','southoutside','Orientation','horizontal','Box','off');tag(ax,'b');
+ax=nexttile;hold on;for g=1:4,ix=F.geometry_id==g&valid;hg(g)=scatter(u(ix),et(ix)*100,22,colors(g,:),marks{g});end
+set(ax,'XScale','log','YScale','log');xlabel('Reference utilisation');ylabel('Rotation mesh change (%)');legend(hg,{'N1','N2','N3','N4'},'Location','southoutside','Orientation','horizontal','Box','off');tag(ax,'c');
 ax=nexttile;Y=zeros(4,3);for g=1:4,ix=F.geometry_id==g;Y(g,:)=[sum(ix&isfinite(R.v_ref_m)),sum(ix&isfinite(A.v_ref_m)),sum(ix&isfinite(Q.v_ref_m))];end
 h=bar(1:4,Y,'grouped');for j=1:3,h(j).FaceColor=V.meshColors(j,:);end
-xticks(1:4);xticklabels({'N1','N2','N3','N4'});ylim([0 54]);xlabel('Nominal geometry group');ylabel('Converged reference candidates');legend(h,{'40 elements, 10^{-9}','80 elements, 10^{-9}','80 elements, 10^{-8}'},'Location','northoutside','FontSize',8,'Box','off');tag(ax,'d');
+xticks(1:4);xticklabels({'N1','N2','N3','N4'});ylim([0 54]);xlabel('Nominal geometry group');ylabel('Converged reference candidates');legend(h,{'40 elements, 10^{-9}','80 elements, 10^{-9}','80 elements, 10^{-8}'},'Location','southoutside','FontSize',8,'Box','off');tag(ax,'d');
 savefigs(f,figdir,'coverage_mesh');
 fprintf('H3_PLOTS_COMPLETED mesh_join=%d flips=%d max_v=%g max_theta=%g\n',sum(valid),sum((u<1)~=(u80<1)&valid),max(ev(valid)),max(et(valid)));
 
 K=readtable(fullfile(out,'capacity_bounds.csv'),TextType='string');K40=K(K.elements==40,:);assert(isequal(K40.id,F.id));
 f=newfig();f.Position(4)=8.5;t=tiledlayout(1,2,'Padding','compact','TileSpacing','compact');
 ax=nexttile;hold on;for s=1:3,ix=F.soil_id==s;hh(s)=scatter(K40.force_N(ix)./K40.force_bound_N(ix),abs(K40.requested_generalized_moment_Nm(ix))./abs(K40.lower_moment_Nm(ix)),24,V.soilColors(s,:),marks{s});end
-yline(1,':','Color',[.25 .25 .25]);xlabel('Force / symmetric force bound');ylabel('Moment / adverse moment bound');legend(hh(1:3),{'Clay','Sand, D_r = 0.55','Sand, D_r = 0.85'},'Location','northoutside','Box','off');tag(ax,'a');
+yline(1,':','Color',[.25 .25 .25]);xlabel('Force / symmetric force bound');ylabel('Moment / adverse moment bound');legend(hh(1:3),{'Clay','Sand, d_r = 0.55','Sand, d_r = 0.85'},'Location','northwest','Box','off');tag(ax,'a');
 ax=nexttile;hold on;ix=~K40.reference_available;bad=K40(ix,:);bad80=K(K.elements==80,:);assert(isequal(bad.id,bad80.id));
 h=bar((1:height(bad))',[bad.moment_deficit_Nm bad80.moment_deficit_Nm]/1e6,'grouped');h(1).FaceColor=V.meshSizeColors(1,:);h(2).FaceColor=V.meshSizeColors(2,:);xlabel('Capacity-excluded candidate');ylabel('Moment beyond relaxed bound (MN m)');xticks(1:10);legend(h,{'40 elements','80 elements'},'Location','northoutside','Orientation','horizontal','Box','off');tag(ax,'b');
 savefigs(f,figdir,'capacity_certificate');

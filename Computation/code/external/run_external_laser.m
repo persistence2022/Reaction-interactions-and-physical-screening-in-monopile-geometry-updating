@@ -17,14 +17,14 @@ if strcmp(mode,'fit')
  [~,i]=min(loss);assert(isfinite(loss(i)));
  if i==1||i==numel(grid),opt=grid(i);else,opt=fminbnd(@objective,grid(i-1),grid(i+1),optimset('TolX',.002,'MaxFunEvals',35,'Display','off'));end
  score=objective(opt);fit=struct('Gref_Pa',10^opt,'objective',score,'fit_test','T7','measurement','laser1 at z=-4m','parameter_count',1,...
- 'analysis_status','Exploratory source-repaired evaluation','matlab_version',version,'frozen_utc',char(datetime('now','TimeZone','UTC','Format','yyyy-MM-dd''T''HH:mm:ssXXX')),...
+ 'analysis_status','Exploratory transfer with the Laser 1 observation map','matlab_version',version,...
  'protocol_sha256',strtrim(fileread(fullfile(val,'locked_protocol.sha256'))),'search_boundary',i==1||i==numel(grid));
  fid=fopen(fullfile(out,'frozen_calibration.json'),'w');fprintf(fid,'%s',jsonencode(fit,PrettyPrint=true));fclose(fid);
  writetable(array2table(history,'VariableNames',{'log10_Gref_Pa','Gref_Pa','objective','scaled_RMSE','runtime_s','successful_points'}),fullfile(out,'calibration_search.csv'));
  save(fullfile(out,'calibration.mat'),'fit','history','d');
  calibration=fullfile(stage,'results','external','calibration');if ~isfolder(calibration),mkdir(calibration);end
  core_write(array2table(history,'VariableNames',{'log10_Gref_Pa','Gref_Pa','objective','scaled_RMSE','runtime_s','successful_points'}),fullfile(calibration,'calibration_search_full_precision.csv'));
- baseline=struct('identity',external_identity(stage,analysisFolder),'calibration_executed',true,'matlab',version);
+ baseline=struct('identity',external_identity(stage,analysisFolder),'matlab',version);
  fid=fopen(fullfile(val,'input_identity.json'),'w');fprintf(fid,'%s',jsonencode(baseline,PrettyPrint=true));fclose(fid);
  fprintf('LASER_FIT_FROZEN Gref=%.12g scaled_RMSE=%.12g\n',fit.Gref_Pa,sqrt(score));
 elseif strcmp(mode,'evaluate')

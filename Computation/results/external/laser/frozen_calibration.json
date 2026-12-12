@@ -1,12 +1,11 @@
 {
-  "Gref_Pa": 18524772.550042406,
-  "objective": 0.003182810249717309,
+  "Gref_Pa": 1.8524772550042406E+7,
+  "objective": 0.0031828102497173088,
   "fit_test": "T7",
   "measurement": "laser1 at z=-4m",
   "parameter_count": 1,
-  "analysis_status": "Exploratory source-repaired evaluation",
+  "analysis_status": "Exploratory transfer with the Laser 1 observation map",
   "matlab_version": "24.2.0.2712019 (R2024b)",
-  "frozen_utc": "2026-12-01T16:59:56Z",
-  "protocol_sha256": "9654ab6364feba7679df59a4a7ae50572050e33ad2a574d5dbc2840e562851e1",
+  "protocol_sha256": "d4c539c421dcf1999b1445526018035837be8d0a39225241abad5402e4a663f4",
   "search_boundary": false
 }

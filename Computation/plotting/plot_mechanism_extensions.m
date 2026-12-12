@@ -76,7 +76,7 @@ reg=finish(reg,f,'moving_peak',out,{P,X,E},{'predictions','peak_paths','branch_c
 for row=1:2
  for soil=1:3
   ax=nexttile(t);hold(ax,'on');a=sortrows(B(B.soil_id==soil&B.diameter_step==.1,:),'path_s');
-  if row==1,y=[a.integral_p_N a.Hb_N]./a.H_N;names={'Distributed p','Base H_b'};channels=[1 3];else,y=[a.integral_zp_Nm a.integral_m_Nm a.toe_force_moment_Nm a.Mb_Nm]./a.Mext_Nm;names={'Lever arm of p','Distributed m','Lever arm of H_b','Base M_b'};channels=1:4;end
+  if row==1,y=[a.integral_p_N a.Hb_N]./a.H_N;names={'Distributed p','Base H_b'};channels=[1 3];else,y=[a.integral_zp_Nm a.integral_m_Nm a.toe_force_moment_Nm a.Mb_Nm]./a.Mext_Nm;names={'Moment of p','Distributed m','Moment of H_b','Base M_b'};channels=1:4;end
   for k=1:size(y,2),plot(ax,a.path_s,100*y(:,k),'Color',bcol(channels(k),:),'LineStyle',bls{channels(k)},'Marker',bmk{channels(k)},'LineWidth',1.2,'DisplayName',names{k});end
   xlabel(ax,'Update-path coordinate');
   if row==1,ylabel(ax,'Force balance contribution (%)');else,ylabel(ax,'Moment balance contribution (%)');end

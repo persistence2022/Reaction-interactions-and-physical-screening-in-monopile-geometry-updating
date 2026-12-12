@@ -40,7 +40,7 @@ metrics={
  'sensitivity_max_relative':{k:max(float(r['relative_difference']) for r in sens if r['check']==k) for k in ['mesh80','nu035','kappa060']},
  'toe_H_conic_admissibility_roots_at_Dr081':roots,
  'calibration_search_candidates':len(read(CALIBRATION)),
- 'scope':'Exploratory conditional comparison after source repair. T1 remains source quality diagnostic. No independent soil, diameter or field verification.'
+ 'scope':'Exploratory comparisons at fixed diameter with T7 calibration, T1 measurement consistency and four geometry tests.'
 }
 (OUT/'external_metrics.json').write_text(json.dumps(metrics,indent=2))
 paths=[Path(__file__),OUT/'external_predictions.csv',VAL/'development_sensitivity.csv',ROOT/'reference/Li_test_metadata.csv',CALIBRATION]

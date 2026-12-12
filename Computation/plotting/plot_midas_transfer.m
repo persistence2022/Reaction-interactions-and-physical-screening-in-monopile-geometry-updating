@@ -19,9 +19,9 @@ for j=1:6
   b=sortrows(Q(Q.test_id==ids(j)&Q.model=="M"+string(k-1),:),'target_index');
   if all(b.status=="ok"),ln=plot(ax,b.predicted_lvdt1_m,b.H_N/1e6,style(k),'Color',cols(k,:),'MarkerSize',3,'LineWidth',1.4,'DisplayName',"M"+string(k-1));if k==1,ln.Marker='s';else,ln.Marker='o';ln.MarkerFaceColor=cols(k,:);end;end
  end
- if j==2,text(ax,.97,.05,'M1 inadmissible','Units','normalized','HorizontalAlignment','right','FontSize',8,'Color',[.35 .35 .35]);end
+ if j==2,text(ax,.965,.115,'Model M1 unavailable','Units','normalized','HorizontalAlignment','right','FontSize',8,'Color',[.35 .35 .35]);end
  xlabel(ax,'LVDT 1 displacement (m)');ylabel(ax,'Lateral load (MN)');panel(ax,char('a'+j-1));
- g=G(G.test_id==ids(j),:);condition(ax,{char(ids(j)),sprintf('D = %g m, L = %g m',g.D_m,g.L_m)});
+ g=G(G.test_id==ids(j),:);condition(ax,sprintf('%s   D = %g m, L = %g m',char(ids(j)),g.D_m,g.L_m));
  xlim(ax,[0 max([a.lvdt1_m;a.predicted_lvdt1_m])*1.07]);ylim(ax,[0 max(a.H_N)/1e6*1.07]);
  if j==1,lg=legend(ax,'Location','southoutside','Orientation','horizontal','FontSize',8);lg.Layout.Tile='south';end
 end
@@ -42,8 +42,7 @@ for j=1:4
  end
  scatter(ax,(1:6)-.15,v(:,1),30,cols(1,:),'s','DisplayName','M0');scatter(ax,(1:6)+.15,v(:,2),32,cols(2,:),'o','filled','DisplayName','M1');
  if j<3,yline(ax,10,':','Color',[.3 .3 .3],'HandleVisibility','off');end
- plot(ax,2.15,0,'x','Color',[.35 .35 .35],'MarkerSize',6,'LineWidth',1.3,'HandleVisibility','off');
- text(ax,2.15,2.3,'NA','HorizontalAlignment','center','FontSize',8);
+ text(ax,2.18,.09*max(v,[],'all','omitnan'),'NA','Color',cols(2,:),'HorizontalAlignment','center','FontSize',8);
  xticks(ax,1:6);xticklabels(ax,ids);xlim(ax,[.5 6.5]);ylim(ax,[0 max(v,[],'all','omitnan')*1.15]);
  ylabel(ax,ylabs{j});xlabel(ax,'Geometry evaluation test');panel(ax,char('a'+j-1));
  if j==1,lg=legend(ax,'Location','southoutside','Orientation','horizontal');lg.Layout.Tile='south';end
@@ -95,11 +94,13 @@ for j=1:3
  plot(ax,(1:6)+.13*(j-2),vals,marks{j},'Color',exponentColors(j,:),'MarkerSize',5,'LineWidth',1.1,'DisplayName',sprintf('Exponent %.2f',exponents(j)));
 end
 yline(ax,10,':','Color',[.5 .5 .5],'HandleVisibility','off');xticks(ax,1:6);xticklabels(ax,ids);xlim(ax,[.5 6.5]);ylim(ax,[0 23]);
-xlabel(ax,'Geometry evaluation test');ylabel(ax,'Maximum two-channel NRMSE (%)');panel(ax,'c');text(ax,2,1,'NA','HorizontalAlignment','center','FontSize',8);
+xlabel(ax,'Geometry evaluation test');ylabel(ax,'Maximum two-channel NRMSE (%)');panel(ax,'c');text(ax,2,2.2,'NA','HorizontalAlignment','center','FontSize',8);
 legend(ax,'Location','southoutside','FontSize',8);
 ax=nexttile(t);hold(ax,'on');checks=["mesh80","nu035","kappa060"];labs={'Mesh','Poisson ratio','Shear factor'};v=zeros(3,4);outs=["lvdt1","lvdt2","v0","rotation_deg"];
 for i=1:3,for j=1:4,a=S(S.check==checks(i)&S.output==outs(j),:);if isempty(a),error('Missing sensitivity %s %s',checks(i),outs(j));end;v(i,j)=a.max_relative_difference_pct;end,end
-b=bar(ax,v);for j=1:4,b(j).FaceColor=visual.outputColors(j,:);b(j).EdgeColor=[.2 .2 .2];end
+assert(all(v>0,'all'));marks={'o','s','^','d'};
+for j=1:4,scatter(ax,(1:3)+.16*(j-2.5),v(:,j),30,visual.outputColors(j,:),marks{j},'filled');end
+set(ax,'YScale','log');xlim(ax,[.5 3.5]);ylim(ax,[.001 3]);yticks(ax,[.001 .01 .1 1]);grid(ax,'on');
 xticks(ax,1:3);xticklabels(ax,labs);xtickangle(ax,15);ylabel(ax,'Maximum response change (%)');panel(ax,'d');
 legend(ax,{'LVDT 1','LVDT 2','Mudline displacement','Derived rotation'},'Location','southoutside','NumColumns',2,'FontSize',8);
 savefigure(f,'transfer_sensitivity',out,{C,E,S,Q},{'calibration_search','error_metrics','sensitivity_summary','predictions'});

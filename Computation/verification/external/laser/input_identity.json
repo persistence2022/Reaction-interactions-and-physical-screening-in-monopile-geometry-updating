@@ -1,7 +1,156 @@
 {
-  "established_utc": "2026-12-01 17:57:35",
   "identity": {
-    "sha256": "e3e865091178cd030c5152c97027b2503de06198147a77024f1fab83702156a5"
+    "items": [
+      {
+        "path": "code\\core_accepted_evidence.m",
+        "sha256": "a3a6fa62beb1711729c0805b7742a88d36c9da46544f29bf051a9f7f056df84d"
+      },
+      {
+        "path": "code\\core_hash.m",
+        "sha256": "ca78c4b673e6ad949f71b1a1ca9517916620287153f2e9e2a024c2deb9a3b476"
+      },
+      {
+        "path": "code\\core_write.m",
+        "sha256": "019be0a6716130fd67e0aa6541760e731cba096800a4186c1c1d64413d4d2467"
+      },
+      {
+        "path": "code\\external\\export_external_precision.m",
+        "sha256": "05678430d994d33e33a482c089013afd44bef20c50ec5aa635b63c0b8fbab556"
+      },
+      {
+        "path": "code\\external\\external_guard.m",
+        "sha256": "7fc0b679949fe2d6946c4d7f260329607531531a88f378b6d6d0eec89db599f4"
+      },
+      {
+        "path": "code\\external\\external_identity.m",
+        "sha256": "09bd0ed4277e7791ae4c311d62931a17bf1912f8f399ca136b2cc254debfbf06"
+      },
+      {
+        "path": "code\\external\\external_laser_value.m",
+        "sha256": "d168662d31416cdb218ef03fe6fc90e076ee02bfe8ea81dc6d27b5c7b233059e"
+      },
+      {
+        "path": "code\\external\\external_model.m",
+        "sha256": "cb71e6bc0fa81e427bc743ba3ce2525c65fa09d0599f53e9a9443dd43410a0cb"
+      },
+      {
+        "path": "code\\external\\external_predict.m",
+        "sha256": "35ef2a05f7df5975eb1462551590182247169249b394d1cb442c95ce11da8e1b"
+      },
+      {
+        "path": "code\\external\\run_external_laser.m",
+        "sha256": "8d66fb6fac85a061be5b8057450176d5ae4cf0643b9afa01f06df49a68f81459"
+      },
+      {
+        "path": "code\\model\\pisa_model\\compare_openpile_curves.m",
+        "sha256": "d18b0efb3f7d55e735d6d03803995eede09d9153e844c1a2ecdaa1304f203cbb"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_assemble.m",
+        "sha256": "6a2026ea562a7682043e72a47ea6cf180ae434c65f936313c14d987539c435ba"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_beam_curvature.m",
+        "sha256": "0e7ff7142ae4364a5588847b96d240e8ebf941679fb15e8bad8d0d672e86877b"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_config.m",
+        "sha256": "21b7c6993d459b741c6a6461bd4c64d9ae16cb0fcd51e7a868359fd3f5a3dfb4"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_conic.m",
+        "sha256": "5172e0738e47201d37fc519779a01247d66db46047f31a15b659527394318641"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_dunkirk_soil.m",
+        "sha256": "445f70ac70f5d72fd8a5e82d94a70270249c5cebe18032caa853e03a40834bce"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_parameters.m",
+        "sha256": "0beea134154c42a68a1bb5bd78072ef75cec8a8b5387f96f5c70a857326e21ec"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_reactions.m",
+        "sha256": "dc6b4610d9d537cb509bf8dcf998176cd225acb16b544ef2b997fcf902e67b58"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_residual.m",
+        "sha256": "5b5ec64aa17dde39ea68b5dbfea2098decf2a806d22571c766302b40a75a418d"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_shape.m",
+        "sha256": "7a5c6712b79c8cdbf79c3910356ea1da8fa4b9b2a23d6d5c7a5ce08e52482636"
+      },
+      {
+        "path": "code\\model\\pisa_model\\pisa_soil_at.m",
+        "sha256": "3d28dbeed29cc8dbbd38ddd568c58b846dee0800f1782abdaf032e9f2d78ccd5"
+      },
+      {
+        "path": "code\\model\\pisa_model\\run_cowden_profile_verification.m",
+        "sha256": "2d47acb989b2928a06c67197fa67d7bd022f930161a11f65caf21cda36559883"
+      },
+      {
+        "path": "code\\model\\pisa_model\\run_pisa_crosschecks.m",
+        "sha256": "dbcea0f12194b0cc7ae2b1c66159941d3e4d53f12d5765709eac186fb92b27fc"
+      },
+      {
+        "path": "code\\model\\pisa_model\\run_pisa_smoke.m",
+        "sha256": "2fc37fe7170e268b8b86b41a169c7cb96a2530ba44f9cabba8fad9a8a4e0d161"
+      },
+      {
+        "path": "code\\model\\pisa_model\\run_pisa_verification.m",
+        "sha256": "3193e227a8d55b422e64771c526fbf6de82f71103e97db5950673ea5d05a318e"
+      },
+      {
+        "path": "code\\model\\pisa_model\\solve_pisa.m",
+        "sha256": "9cda494748212084b7d3bdc83032e42580816188da8e394cb9c55414db67d50f"
+      },
+      {
+        "path": "reference\\Li2022_SI\\T1_observations.csv",
+        "sha256": "bab8f142adfe040eeaf0b6d58b822c9899f3aea63e4a95343a077bfefdb58638"
+      },
+      {
+        "path": "reference\\Li2022_SI\\T2_observations.csv",
+        "sha256": "cd464226cba8bb4df8a97fec2c0abc27e2e75843f5510090d18250624964841c"
+      },
+      {
+        "path": "reference\\Li2022_SI\\T3_observations.csv",
+        "sha256": "018f0b7fd3b562dfb7f2f0d7aae96470fca926dc9c8b7c976edc99c96860be4a"
+      },
+      {
+        "path": "reference\\Li2022_SI\\T4_observations.csv",
+        "sha256": "fe8561dcf18e4fa8d8b92e4dc0f40585fcf7dcb590ff5b4ae9785ed2572077ae"
+      },
+      {
+        "path": "reference\\Li2022_SI\\T5_observations.csv",
+        "sha256": "1690640876f33ea6b5f6b96e2edd41ee5f74ce54173efa41e961521f64454cd8"
+      },
+      {
+        "path": "reference\\Li2022_SI\\T6_observations.csv",
+        "sha256": "c9e4b967bd4800aff7b27705243667513f1b702e7714fb7f064642c6b36b1073"
+      },
+      {
+        "path": "reference\\Li2022_SI\\T7_observations.csv",
+        "sha256": "7d53bf737369155e3a03c3421233de8bcf0acfec3f6c6c01d5c61e4f851b1088"
+      },
+      {
+        "path": "reference\\Li_test_metadata.csv",
+        "sha256": "cdaa6339d4aa91d23dd4ea7990299d8a7888f5ac4a579ebd6c509f77e957b9c4"
+      },
+      {
+        "path": "results\\external\\<active>\\evaluation_targets.csv",
+        "sha256": "aa303da4dfe9aea2ec86e0417e3b2c5fafa219f7e3220bd6a68b06449b872e2a"
+      },
+      {
+        "path": "results\\external\\<active>\\frozen_calibration.json",
+        "sha256": "22b658ada3ff0be1f60a89b7c080752329e800e332db52ff0315a23c5096924d"
+      },
+      {
+        "path": "verification\\reference\\Li_sensor_geometry.csv",
+        "sha256": "b44dd7745733f8d6d365889c777a3b8f5b9403c786f4768990dde531a806cb18"
+      }
+    ],
+    "sha256": "f9e450e44c681fab7923e61a44e9ca27ee67408d7d0f11c179647c40dbda18a6"
   },
-  "scope": "Inherited execution identity. Current source compatibility requires the explicit accepted evidence binding."
+  "matlab": "24.2.0.2712019 (R2024b)"
 }

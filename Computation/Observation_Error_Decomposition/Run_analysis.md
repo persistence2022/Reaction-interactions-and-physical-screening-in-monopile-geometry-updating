@@ -14,7 +14,7 @@ The function locates its input files relative to its own location. Only base MAT
 
 `Data/M10_sensor_geometry.csv` gives the prototype sensor heights above the mudline. The first and second heights are 21.5 m and 11.5 m. The mudline error is the weighted sum of the two LVDT errors, with weights −1.15 and 2.15. Each error is the predicted value minus its corresponding observed value. Common exposed-beam bending terms cancel when the observation equations are subtracted between the prediction and observation.
 
-The mean-square decomposition contains the two weighted squared-error means and twice their signed cross-product mean. Every mean uses the same nine targets with divisor nine. The cross-product is uncentred and does not represent a statistical covariance. The targets are dependent points on one loading history.
+The mean-square decomposition contains the two weighted squared-error means and twice their signed cross-product mean. Every mean uses the same nine targets with divisor nine. The uncentred cross-product enters the expansion of the mean squared reconstruction error directly. The targets are dependent points on one loading history.
 
 The function checks the target-level observation identity with an absolute tolerance of 1e−12 m and the mean-square identity with an absolute tolerance of 1e−12 square metres. The directly evaluated mudline mean square is compared with the sum of the three weighted terms.
 

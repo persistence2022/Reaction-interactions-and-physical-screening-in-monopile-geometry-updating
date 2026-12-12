@@ -30,8 +30,7 @@ end
 ax=nexttile(t);hold(ax,'on');ids=["T7","T5","T1","T4","T2","T3","T6"];vals=nan(1,7);
 for j=1:7,a=S(S.test_id==ids(j),:);vals(j)=100*a.scaled_RMSE;end
 for j=1:7,col=testColors(str2double(extractAfter(ids(j),"T")),:);if isfinite(vals(j)),bar(ax,j,vals(j),.8,'FaceColor',col,'EdgeColor','none');end,end
-for j=[5 6],plot(ax,j,0,'x','Color',testColors(str2double(extractAfter(ids(j),"T")),:),'MarkerSize',8);end
-text(ax,5.5,3,{'No','admissible','prediction'},'HorizontalAlignment','center','VerticalAlignment','bottom','FontName','Times New Roman','FontSize',8);
+for j=[5 6],text(ax,j,4,'NA','Color',[.18 .22 .30],'HorizontalAlignment','center','FontSize',8);end
 xticks(ax,1:7);xticklabels(ax,ids);ylabel(ax,'Scaled RMSE (%)');ylim(ax,[0 55]);panel(ax,'c','');
 ax=nexttile(t);hold(ax,'on');patch(ax,[2 6 6 2],[5 5 15 15],[.94 .94 .94],'EdgeColor','none','HandleVisibility','off');
 for j=[1 2 4 5 6 7]
@@ -54,7 +53,7 @@ lim=max([Q.Hh_Nm;Q.source_M_numeric_Nm])/1e6;plot(ax,[0 lim],[0 lim],':','Color'
 scatter(ax,nan,nan,27,qc,'d','DisplayName','Test 1');scatter(ax,nan,nan,27,grey,'o','DisplayName','Other tests');
 xlabel(ax,'Measured force times h (MN m)');ylabel(ax,'Strain-derived moment (MN m)');panel(ax,'a','');legend(ax,'Location','southoutside','Orientation','horizontal','FontSize',8);
 ax=nexttile(t);hold(ax,'on');
-for j=1:7,a=Q(Q.test_id=="T"+j,:);col=grey;if j==1,col=qc;end;scatter(ax,j+linspace(-.12,.12,height(a))',a.M_over_Hh,25,col,'o');end
+for j=1:7,a=Q(Q.test_id=="T"+j,:);col=grey;marker='o';if j==1,col=qc;marker='d';end;scatter(ax,j+linspace(-.12,.12,height(a))',a.M_over_Hh,25,col,marker);end
 yline(ax,1,':','Color',[.6 .6 .6],'HandleVisibility','off');xticks(ax,1:7);xticklabels(ax,compose('T%d',1:7));ylabel(ax,'Source moment / (Hh)');panel(ax,'b','');
 ax=nexttile(t);hold(ax,'on');
 plot(ax,R1.force_N/1e6,R1.laser_1_m,'Color',qc,'LineStyle','--','LineWidth',1.1,'DisplayName','Test 1');
@@ -67,7 +66,7 @@ xline(ax,max(R7.time_s),':','Color',[.5 .5 .5],'HandleVisibility','off');xlabel(
 reg=finish(reg,f,'observation_consistency',out,{Q,R1,R7},{'moment_force_consistency','test1_raw_observations','test7_raw_observations'},'Source load consistency and time-coverage checks');
 
 [f,t]=canvas(2,2,180,168);ids=["T7","T5","T4","T6"];
-laserIds=["laser1","laser2","laser3","laser4","laser5"];laserMarkers={'o','s','^','d','x'};
+laserHeights=[4 8 20 41 61];laserMarkers={'o','s','^','d','x'};
 for j=1:4
  ax=nexttile(t);hold(ax,'on');a=M(M.test_id==ids(j)&M.source_channel_usable==1&M.model_status=="ok",:);sensors=unique(a.sensor_id,'stable');
  vv=[a.observed_displacement_m;a.predicted_displacement_m];lim=[min([0;vv])-.025*max(vv),max(vv)*1.06];
@@ -77,10 +76,10 @@ for j=1:4
   if contains(sensorId,["piston","actuator"])
    color=V.sensorColors(6,:);marker='+';
   else
-   markerIndex=find(sensorId==laserIds,1);assert(~isempty(markerIndex),'Unrecognised sensor channel %s',sensorId);
+   markerIndex=find(abs(b.height_above_ground_m(1)-laserHeights)<1e-6,1);assert(~isempty(markerIndex),'Unrecognised sensor channel %s',sensorId);
    marker=laserMarkers{markerIndex};color=V.sensorColors(markerIndex,:);
   end
-  scatter(ax,b.observed_displacement_m,b.predicted_displacement_m,27,color,marker,'DisplayName',sprintf('%s  %g m',sensors(k),b.height_above_ground_m(1)));
+  scatter(ax,b.observed_displacement_m,b.predicted_displacement_m,27,color,marker,'DisplayName',sprintf('%s, %g m',strrep(strrep(char(sensors(k)),'laser','Laser '),'actuator','Actuator'),b.height_above_ground_m(1)));
  end
  xlim(ax,lim);ylim(ax,lim);xlabel(ax,'Observed displacement (m)');ylabel(ax,'Predicted displacement (m)');panel(ax,char('a'+j-1),char(ids(j)));
  legend(ax,'Location','southoutside','Orientation','horizontal','NumColumns',2,'FontSize',8);

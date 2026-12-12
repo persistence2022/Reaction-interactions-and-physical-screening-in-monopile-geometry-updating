@@ -4,8 +4,8 @@ code=fileparts(mfilename('fullpath'));stage=fileparts(code);addpath(code,fullfil
 switch string(mode)
  case {"checks","smoke","formal"}
   C=core_config(char(mode));actual=pisa_config('cowden');
-  assert(C.residual_tolerance==actual.relative_tolerance,'project:ProtocolSolverMismatch','Protocol and actual solver tolerances disagree. Review both before executing a revised design.');
-  assert(C.primary_predictor_output_error==.01&&isequal(C.path_nodes,[0 .25 .5 .75 1]),'project:ProtocolRuleMismatch','This reviewed analysis uses the specified 1 percent rule and five-node Simpson grid.');
+  assert(C.residual_tolerance==actual.relative_tolerance,'project:ProtocolSolverMismatch','Protocol and actual solver tolerances disagree. Use consistent solver settings.');
+  assert(C.primary_predictor_output_error==.01&&isequal(C.path_nodes,[0 .25 .5 .75 1]),'project:ProtocolRuleMismatch','The specified design requires the 1 percent rule and the five-node Simpson grid.');
   run_core(char(mode));
  case "plot"
   run_project('verify');

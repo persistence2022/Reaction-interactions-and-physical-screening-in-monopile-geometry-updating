@@ -10,6 +10,7 @@ for k=1:numel(arrays)
 end
 if ~isempty(arrays),save(fullfile(data,'figure_data.mat'),'arrays','names');end
 normalise_figure_fonts(f);
+panel_polish(f,id);
 drawnow;ax=findall(f,'Type','axes');before=cell(numel(ax),6);
 props={'XLim','YLim','ZLim','XTick','YTick','ZTick'};
 for k=1:numel(ax)
@@ -17,7 +18,7 @@ for k=1:numel(ax)
 end
                                                                         
                                                                             
-set(f,'Units','centimeters');canvasSize=f.Position(3:4);margin=.2;
+set(f,'Units','centimeters');canvasSize=f.Position(3:4);margin=.14;
 layouts=findall(f,'Type','tiledlayout');
 for k=1:numel(layouts)
  layouts(k).Units='normalized';
@@ -25,6 +26,8 @@ for k=1:numel(layouts)
 end
 set(f,'PaperUnits','centimeters','PaperSize',canvasSize, ...
  'PaperPosition',[0 0 canvasSize],'PaperPositionMode','manual');
+drawnow;
+if string(id)=="equilibrium_balance",moment_detail(f);end
 drawnow;
 savefig(f,fullfile(folder,string(id)+'.fig'));
 export_vector_pdf(f,fullfile(folder,string(id)+'.pdf'));

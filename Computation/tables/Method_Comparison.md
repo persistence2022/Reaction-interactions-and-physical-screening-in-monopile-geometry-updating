@@ -1,4 +1,4 @@
-# Table 1. Models and numerical approximations under matched inputs
+# Table 1. Models and numerical approximations under matched inputs.
 
 | Label | Role | Reaction-law geometry | Computation | Output meaning | Cost accounting |
 | --- | --- | --- | --- | --- | --- |

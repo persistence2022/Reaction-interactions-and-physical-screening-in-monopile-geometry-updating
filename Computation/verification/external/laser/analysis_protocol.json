@@ -1,5 +1,5 @@
 {
-  "analysis_status": "Exploratory evaluation. Earlier actuator residuals were inspected before the laser measurement mapping was selected. Geometry evaluation remains exploratory.",
+  "analysis_status": "Exploratory geometry evaluation. Inspection of actuator residuals preceded selection of the laser measurement map.",
   "fit": [
     "T7"
   ],
@@ -15,14 +15,14 @@
     "T3",
     "T6"
   ],
-  "T1_policy": "Retain all raw responses and discrepancy diagnostics. Do not fit T1 as an interpretable force-response calibration truth. This decision follows source consistency, not model residual magnitude.",
-  "observable": "Laser1 at4m above mudline in every test. It is the common verified sensor closest to mudline. It is selected by geometry and lower above-grade beam contribution, not by residual.",
-  "prediction": "v_laser=v0-a*theta0+H*(h*a^2/2-a^3/6)/EI+H*a/Kshear for a<=h. Kshear=kappa*G*A. For a>h bending term is H*(a*h^2/2-h^3/6)/EI and shear term is H*h/Kshear.",
-  "model": "Same exact annulus E74GPa D5m d4.5m. Assumed nu0.30 kappa0.50. Dr0.81 effective unit weight10.23183kN/m3. G0(z)=Gref*sqrt(z/5m). Only Gref is empirically fitted.",
-  "fit_design": "T7 nine original-order first upcrossings at0.1 through0.9 of recorded maximum force. Squared laser1 error normalised by squared maximum observed target laser1 displacement.",
-  "search": "Same17-point log10 Gref grid6 to10 and bounded minimisation within neighbouring grid points. TolX0.002 MaxFunEvals35. No heldout responses enter parameter estimation.",
-  "evaluation": "Nine first upcrossings per test at0.1 through0.9 of its recorded Hmax. Per-test absolute errors and RMSE/max absolute observed displacement. All7 tests and4 planned heldout groups remain. Invalid constitutive coefficients and failed solves retain NaN/status.",
-  "other_sensors": "Evaluate every verified laser height without fitting. Invalid T1laser2 stays flagged. Piston is an actuator-motion diagnostic. Sensors at the same load share the same solved state.",
-  "sensitivity": "Development T7 only at frozen Gref. Mesh40/80, nu0.30/0.35, kappa0.50/0.60. No parameter change follows these checks.",
-  "source_consistency": "T1 force-times-height and supplied strain-derived moments differ systematically. Opposing FBG columns are duplicated. No empirical force correction is applied."
+  "T1_policy": "Retain the complete T1 record as a source-consistency diagnostic. The discrepancy between applied and strain-derived moments determines its role.",
+  "observable": "Laser 1 at 4 m above the mudline is the closest common verified sensor. Its low elevation reduces the exposed-beam contribution.",
+  "prediction": "For sensor height a, v_laser = v0 − a theta0 + B + H min(a,h)/Ks. The shear rigidity Ks = kappa G A. For a <= h, B = H (h a^2/2 − a^3/6)/(E I). Above the load, B = H (a h^2/2 − h^3/6)/(E I).",
+  "model": "Exact annulus with E = 74 GPa, D = 5 m and d = 4.5 m. Use nu = 0.30 and kappa = 0.50. Relative density is 0.81 and the effective unit weight is 10.23183 kN/m^3. G0(z) = Gref sqrt[z/(5 m)]. The only fitted parameter is Gref.",
+  "fit_design": "Nine first upward crossings from 10% to 90% of the T7 recorded maximum force in chronological order. Scale Laser 1 errors by the maximum observed absolute target displacement and minimise the mean squared scaled error.",
+  "search": "Use 17 evenly spaced values of log10(Gref/Pa) from 6 to 10 and bounded minimisation within neighbouring grid points. TolX = 0.002 and MaxFunEvals = 35. Only T7 observations enter the fit.",
+  "evaluation": "Use nine first upward crossings per test from 10% to 90% of the recorded maximum. Report absolute errors and RMSE divided by maximum absolute observed displacement. Retain all seven tests and the four geometry evaluation configurations. Invalid coefficients and failed solves retain NaN and a status code.",
+  "other_sensors": "Predict each reported laser displacement at fixed calibration. Flag the invalid second laser in T1. The piston measures actuator motion. Sensors at a common load share one equilibrium state.",
+  "sensitivity": "Vary one parameter at a time on T7 with Gref fixed. Compare 40 and 80 elements, Poisson ratios 0.30 and 0.35 and shear factors 0.50 and 0.60.",
+  "source_consistency": "In T1 the applied and strain-derived moments differ systematically and opposing fibre Bragg grating columns coincide. Retain the recorded force."
 }
